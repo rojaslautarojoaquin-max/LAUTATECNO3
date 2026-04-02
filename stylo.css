@@ -1,0 +1,247 @@
+/* ============================================
+   LAUTATECNO — Rediseño Premium COMPLETO
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap');
+
+/* ============================================
+   VARIABLES
+   ============================================ */
+:root {
+  --bg: #0a0a0a;
+  --bg2: #111111;
+  --bg3: #1a1a1a;
+  --surface: #1e1e1e;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.15);
+  --text: #f0ede8;
+  --text2: #9a9690;
+  --text3: #5a5753;
+  --gold: #c9a84c;
+  --gold2: #e8c870;
+  --white: #ffffff;
+  --red: #e05252;
+  --green-wsp: #25D366;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   RESET
+   ============================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+  height: 480px;
+  background-image: url("img/Lf4aQ.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.overlay {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.6);
+  text-align: center;
+  padding: 20px;
+}
+
+.overlay h1 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+}
+
+/* ============================================
+   PRODUCTOS
+   ============================================ */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* ============================================
+   CARD
+   ============================================ */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 16px;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.card img {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.card h3 {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.price {
+  color: var(--gold);
+  font-size: 1.2rem;
+  margin: 10px 0;
+}
+
+/* ============================================
+   BOTONES GENERALES
+   ============================================ */
+.buy {
+  padding: 10px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.buy:hover {
+  background: var(--gold);
+  color: black;
+}
+
+/* ============================================
+   CARRITO
+   ============================================ */
+.cart-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+}
+
+.cart-panel {
+  position: fixed;
+  top: -500px;
+  right: 20px;
+  background: var(--bg2);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  transition: 0.3s;
+}
+
+.cart-panel.active {
+  top: 80px;
+}
+
+/* ============================================
+   SECCIÓN CONSULTAS (LA IMPORTANTE)
+   ============================================ */
+
+.consultas {
+  background: var(--bg);
+  min-height: 100vh;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contenedor {
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+}
+
+.consultas h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.descripcion {
+  color: var(--text2);
+  margin-bottom: 30px;
+}
+
+/* CARD CONSULTAS */
+.consultas .card {
+  align-items: center;
+  gap: 15px;
+}
+
+/* BOTÓN WHATSAPP */
+.btn-wsp {
+  width: 100%;
+  padding: 12px;
+  background: var(--green-wsp);
+  color: white;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.btn-wsp:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* BOTÓN LLAMAR */
+.btn-call {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border2);
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.btn-call:hover {
+  background: var(--gold);
+  color: black;
+}
+
+/* FOOTER TEXTO */
+.copy {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 0.75rem;
+  color: var(--text3);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .productos {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .productos {
+    grid-template-columns: 1fr;
+  }
+}
